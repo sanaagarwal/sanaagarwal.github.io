@@ -4,11 +4,8 @@ let waiting = false;
 const foodInput = document.querySelector("#food");
 const feedButton = document.querySelector("#feed");
 const resetButton = document.querySelector("#reset");
-
 const output = document.querySelector("#output");
 const statusDisplay = document.querySelector("#status");
-// const historyDisplay = document.querySelector("#history");
-
 const moodScores = {
     excited: 20,
     happy: 10,
@@ -21,13 +18,11 @@ const moodScores = {
 
 feedButton.addEventListener("click", feedPet);
 resetButton.addEventListener("click", resetPet);
-
 foodInput.addEventListener("keydown", (event) => {
     if (event.key === "Enter") {
         feedPet();
     }
 });
-
 
 function makePrompt(food) {
 
@@ -89,59 +84,37 @@ async function feedPet() {
 
     output.textContent = "Sniffing " + food + "...";
 
-    try {
-        const answer = await chat(makePrompt(food));
-        console.log("AI response:", answer);
+    const answer = await chat(makePrompt(food));
+    console.log("AI response:", answer);
 
-        const cleanAnswer = answer.replace(/```json|```/gi, "").trim();
-        const reaction = JSON.parse(cleanAnswer);
+    const cleanAnswer = answer.replace(/```json|```/gi, "").trim();
+    const reaction = JSON.parse(cleanAnswer);
 
-        if (!Object.keys(moodScores).includes(reaction.mood) ||
-            typeof reaction.color !== "string" ||
-            !/^#[0-9a-f]{6}$/i.test(reaction.color) ||
-            !Number.isInteger(reaction.eyes) ||
-            reaction.eyes < 1 || reaction.eyes > 4 ||
-            typeof reaction.size !== "number" ||
-            reaction.size < 0.75 || reaction.size > 1.2 ||
-            typeof reaction.reaction !== "string") {
-            throw new Error("Invalid AI response. Try feeding again.");
-        }
+    pet.mood = reaction.mood;
+    pet.color = reaction.color;
+    pet.eyes = reaction.eyes;
+    pet.size = reaction.size;
 
-        pet.mood = reaction.mood;
-        pet.color = reaction.color;
-        pet.eyes = reaction.eyes;
-        pet.size = reaction.size;
+    const points = moodScores[pet.mood];
+    health = health + points;
 
-        const points = moodScores[pet.mood];
-        health = health + points;
+    const pointsText = points > 0 ? "+" + points : points;
+    output.textContent = reaction.reaction + " (" + pointsText + " health)";
+    statusDisplay.textContent = "Health: " + health + " | Mood: " + pet.mood;
 
-        const pointsText = points > 0 ? "+" + points : points;
-        output.textContent = reaction.reaction + " (" + pointsText + " health)";
-        statusDisplay.textContent = "Health: " + health + " | Mood: " + pet.mood;
+    const item = document.createElement("li");
+    item.textContent = food + " — " + pet.mood + " (" + pointsText + "): " + reaction.reaction;
 
-        const item = document.createElement("li");
-        item.textContent = food + " — " + pet.mood + " (" + pointsText + "): " + reaction.reaction;
-
-        // historyDisplay.appendChild(item);
-        foodInput.value = "";
-
-    } catch (error) {
-        output.textContent = "Could not feed the cat. " + error.message;
-        console.error(error);
-    }
-
+    foodInput.value = "";
     waiting = false;
     feedButton.disabled = false;
     resetButton.disabled = false;
 }
 
 function resetPet() {
-
     pet = createPet();
     health = 0;
     foodInput.value = "";
     output.textContent = "I'm hungry!";
     statusDisplay.textContent = "Score: 0 | Mood: neutral";
-    // historyDisplay.textContent = "";
-
 }
