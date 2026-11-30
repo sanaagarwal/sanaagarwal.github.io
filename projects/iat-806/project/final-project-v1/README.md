@@ -1,0 +1,2 @@
+# AI Council V4
+Run index.html with Live Server or python3 -m http.server 8000. Enter an OpenRouter key. Model remains Nemotron from V3. Each stage replaces the previous screen; custom input and confirmation have separate screens. Results use HTML bars; sketch.js is retained as an optional reference, not loaded, to avoid global p5 conflicts. Overflow is permitted on small windows for accessibility. Live API availability depends on OpenRouter.
