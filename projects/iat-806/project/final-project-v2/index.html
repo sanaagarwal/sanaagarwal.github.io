@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>In Your Hands — The Last Rescue</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.3/lib/p5.min.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">IN YOUR HANDS <span> / THE LAST RESCUE</span></div>
+        <div class="header-actions">
+          <button id="soundButton" class="quiet" aria-pressed="true">Sound on</button>
+          <button id="settingsButton" class="quiet">API settings</button>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <section class="panel">
+          <div id="story" aria-live="polite"></div>
+          <section id="controls" aria-label="Experience controls"></section>
+        </section>
+
+        <section class="stage" aria-label="Animated rescue simulation">
+          <div class="stage-bar">
+            <span id="stageLabel">RESCUE CHANNEL / 01</span>
+            <span id="clock" hidden></span>
+          </div>
+          <div id="sketch-holder"></div>
+          <div id="mapHint" class="map-hint"></div>
+        </section>
+      </div>
+
+      <footer>
+        <span>In Your Hands</span>
+        <nav class="footer-links" aria-label="Project links">
+          <a href="https://github.com/sanaagarwal/sanaagarwal.github.io/tree/main/projects/iat-806/project/final-project-v2" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <button class="quiet" id="aboutButton" type="button">About this project</button>
+          <button class="quiet" id="restart">Restart</button>
+        </nav>
+      </footer>
+      <noscript>This experience requires JavaScript.</noscript>
+    </main>
+
+    <!-- Project information is optional, outside the main experience. -->
+    <dialog id="about" aria-labelledby="aboutTitle">
+      <form method="dialog" class="about-content">
+        <div class="about-heading">
+          <span class="eyebrow">IAT 806 · FINAL PROJECT</span>
+          <button class="quiet" aria-label="Close project information">Close ×</button>
+        </div>
+
+        <h2 id="aboutTitle">In Your Hands — The Last Rescue</h2>
+        <p>An interactive p5.js experience exploring human agency and moral responsibility in AI-assisted decision-making.</p>
+
+        <h3>Inspiration</h3>
+        <p>The project began as AI Council, a comparison of AI advice styles. It evolved from an interest in how our relationship with AI changes when we move from seeking advice to granting agents authority to act on our behalf.</p>
+        <p>Inspired by the trolley problem and research on moral delegation, the rescue scenario asks whether people judge responsibility differently when a human chooses an action or authorizes AI to choose it.</p>
+
+        <h3>Related research</h3>
+        <ul class="paper-links">
+          <li><a href="https://doi.org/10.1038/s41586-018-0637-6" target="_blank" rel="noopener noreferrer">Awad et al. (2018) — The Moral Machine experiment</a><p>Informed the competing moral considerations in the rescue dilemma.</p></li>
+          <li><a href="https://doi.org/10.1038/s41598-023-31341-0" target="_blank" rel="noopener noreferrer">Krügel et al. (2023) — ChatGPT’s inconsistent moral advice influences users’ judgment</a><p>Motivated the optional live AI consultation.</p></li>
+          <li><a href="https://doi.org/10.1016/j.jesp.2023.104584" target="_blank" rel="noopener noreferrer">Dong &amp; Bocian (2024) — Responsibility gaps and self-interest bias</a><p>Informed the final reflection on responsibility attribution.</p></li>
+          <li><a href="https://doi.org/10.1016/j.euroecorev.2025.105255" target="_blank" rel="noopener noreferrer">Trusting machines with morality — Delegating moral decisions to AI (2026)</a><p>Motivated the choice to delegate a difficult moral decision.</p></li>
+        </ul>
+
+        <h3>Implementation</h3>
+        <p>Built with p5.js using object-oriented programming, a scene state machine, animated motion and live OpenRouter requests. The scenario is fictional and designed for reflection, not emergency guidance or a validated research experiment. No participant responses are collected by this project; AI requests are sent to OpenRouter.</p>
+        <p>AI assistance was used in developing the implementation.</p>
+        <button class="primary">Return to experience</button>
+      </form>
+    </dialog>
+
+    <dialog id="settings">
+      <form method="dialog">
+        <h2>Connect your agent</h2>
+        <p>Required only for live AI advice or delegation. Manual play needs no key.</p>
+        <label>OpenRouter API key
+          <input id="apiKey" type="password" autocomplete="off">
+        </label>
+        <label>Model
+          <input id="model" value="nvidia/nemotron-3.5-super-vl:free" readonly>
+        </label>
+        <label class="check">
+          <input id="remember" type="checkbox"> Remember on this trusted browser (unencrypted)
+        </label>
+        <div class="actions">
+          <button type="button" id="forget">Clear key</button>
+          <button id="save" class="primary" value="save">Save settings</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Shared data, objects, drawing functions, then the main sketch. -->
+    <script src="scenario.js"></script>
+    <script src="api.js"></script>
+    <script src="classes/Person.js"></script>
+    <script src="classes/Boat.js"></script>
+    <script src="classes/Agent.js"></script>
+    <script src="scenes.js"></script>
+    <script src="ui.js"></script>
+    <script src="sound.js"></script>
+    <script src="sketch.js"></script>
+    <script src="about.js"></script>
+  </body>
+</html>
