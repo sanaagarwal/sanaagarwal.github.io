@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<project version="4">
-  <component name="SqlDialectMappings">
-    <file url="file://$PROJECT_DIR$/projects/iat-806/project/final/database/reset-test.sql" dialect="GenericSQL" />
-    <file url="file://$PROJECT_DIR$/projects/iat-806/project/final/database/setup.sql" dialect="GenericSQL" />
-    <file url="file://$PROJECT_DIR$/projects/iat-806/project/final/database/update.sql" dialect="GenericSQL" />
-  </component>
-</project>
