@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>In Your Hands | AI Delegation and Moral Responsibility</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="loading" role="status">Opening rescue channel…</div>
+    <main>
+      <header>
+        <div class="brand">
+          IN YOUR HANDS <span> / AI DELEGATION AND MORAL RESPONSIBILITY</span>
+        </div>
+        <div class="header-actions">
+          <button id="soundButton" class="quiet">Mute sound</button>
+          <button class="quiet" id="aboutButton" type="button">About</button>
+          <button class="quiet" id="restart" type="button">Restart</button>
+          <span id="testBadge" class="test-badge" hidden>TEST MODE</span>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <section class="panel">
+          <div id="story" aria-live="polite"></div>
+          <section id="controls" aria-label="Experience controls"></section>
+        </section>
+
+        <section class="stage" aria-label="Animated rescue simulation">
+          <div class="stage-bar">
+            <span id="stageLabel">RESCUE CHANNEL</span>
+            <span id="clock" role="timer" aria-label="Decision time remaining" hidden></span>
+          </div>
+          <div id="sketch-holder"></div>
+          <div id="mapHint" class="map-hint"></div>
+        </section>
+      </div>
+
+      <footer>
+        <span>Sana Agarwal · IAT 806</span>
+        <nav class="footer-links" aria-label="Project links">
+          <a
+            href="https://github.com/sanaagarwal/sanaagarwal.github.io/tree/main/projects/iat-806/project/final"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub</a
+          >
+          <a href="https://www.linkedin.com/in/sana-ag/" target="_blank" rel="noopener noreferrer"
+            >LinkedIn</a
+          >
+          <a href="mailto:sana_agarwal@sfu.ca">Email</a>
+        </nav>
+      </footer>
+      <noscript>This experience requires JavaScript.</noscript>
+    </main>
+
+    <!-- Project information is optional, outside the main experience. -->
+    <dialog id="about" aria-labelledby="aboutTitle">
+      <form method="dialog" class="about-content">
+        <div class="about-heading">
+          <span class="eyebrow">IAT 806 · FINAL PROJECT</span>
+          <button class="quiet" aria-label="Close project information">Close ×</button>
+        </div>
+
+        <h2 id="aboutTitle">In Your Hands | AI Delegation and Moral Responsibility</h2>
+        <p>
+          A research-informed interactive thought experiment by Sana Agarwal, originally developed
+          for IAT 806. It explores moral judgment, human–AI delegation and perceived moral
+          responsibility.
+        </p>
+
+        <h3>The concept</h3>
+        <p>
+          You are a rescuer faced with competing obligations. You can seek AI advice, decide
+          yourself, or authorize the AI to select a destination. There is no morality score or
+          prescribed correct answer. The scenario is fictional, deliberately simplified, and not
+          real emergency guidance.
+        </p>
+        <p>
+          The project began as AI Council, comparing AI advice styles. It shifted toward a more
+          consequential question: how does transferring decision authority change our sense of
+          responsibility?
+        </p>
+
+        <h3>How AI is used</h3>
+        <p>
+          The assistant receives the fictional scenario and the current consultation thread. Advice
+          alone cannot launch a rescue. A separate authorization is required. When delegated, the
+          model selects a group and generates a short stated rationale; this is not a view into its
+          internal reasoning.
+        </p>
+        <p>
+          Model: <code id="modelInfo"></code>. Live text responses are generated through OpenRouter
+          using a free model; no visitor API key is needed. Responses can vary, be wrong or become
+          unavailable. No paid fallback is enabled. Manual play remains available.
+        </p>
+
+        <h3>Participation and privacy</h3>
+        <p>
+          Sharing is optional. If you choose to contribute, only categorical choices are added to
+          aggregate counters: AI involvement, decision pathway, group rescued, stated consideration,
+          agreement (if applicable), and responsibility judgment. No names, emails, chat transcripts
+          or individual vote histories are stored in the project's response database.
+        </p>
+        <p>
+          Short-lived pseudonymous technical keys (hashed session and network identifiers) prevent
+          accidental duplicate contributions and limit abuse. They contain no answers and expire
+          after two days; expired keys are removed on later writes. Hosting and AI services may
+          process technical logs, and questions are sent to OpenRouter and its model provider. Do
+          not enter personal information. AI use is optional. OpenRouter and the selected provider
+          receive the scenario, your current conversation and any delegation instruction. Providers
+          may log these messages and responses or use them for training and product improvement.
+          This happens independently of whether you share your final choices. Reflection answers are
+          never included in the AI prompt.
+        </p>
+        <p>
+          Results are descriptive, voluntary contributions, not a representative survey or formal
+          research study. Each completed shared experience counts once; repeat visitors may
+          contribute again. Aggregate contributions cannot be individually removed because no
+          individual response record is retained. Counters may be reset for a new release.
+        </p>
+        <p>
+          Services:
+          <a href="https://openrouter.ai/privacy" target="_blank" rel="noopener"
+            >OpenRouter privacy</a
+          >
+          ·
+          <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener"
+            >Vercel privacy</a
+          >
+          ·
+          <a href="https://supabase.com/privacy" target="_blank" rel="noopener">Supabase privacy</a
+          >.
+        </p>
+
+        <h3>Moral philosophy and related research</h3>
+        <p>
+          The three groups invite different moral considerations: consequences (saving more lives),
+          vulnerability (protecting children) and duty (keeping an earlier commitment). These are
+          possible reasons, not labels for people. The project draws inspiration from moral
+          philosophy and work on AI delegation.
+        </p>
+        <ul class="paper-links">
+          <li>
+            <a
+              href="https://www.youtube.com/watch?v=kBdfcR-8hEY&amp;t=1502s"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Michael Sandel — Justice: The Moral Side of Murder (2009)</a
+            >
+            <p>Competing moral principles and the role of consequences and duties.</p>
+          </li>
+          <li>
+            <a
+              href="https://doi.org/10.1038/s41586-018-0637-6"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Awad et al. (2018) — The Moral Machine experiment</a
+            >
+            <p>Interactive moral dilemmas and visualization of collective preferences.</p>
+          </li>
+          <li>
+            <a
+              href="https://doi.org/10.1038/s41598-023-31341-0"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Krügel et al. (2023) — ChatGPT’s inconsistent moral advice influences users’
+              judgment</a
+            >
+            <p>AI advice can influence moral judgments.</p>
+          </li>
+          <li>
+            <a
+              href="https://doi.org/10.1016/j.jesp.2023.104584"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Dong &amp; Bocian (2024) — Responsibility gaps and self-interest bias</a
+            >
+            <p>Responsibility attribution when AI is involved.</p>
+          </li>
+          <li>
+            <a
+              href="https://doi.org/10.1016/j.euroecorev.2025.105255"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Hüholt &amp; Szech (2026) — Trusting machines with morality</a
+            >
+            <p>Delegating morally sensitive decisions and shifting responsibility.</p>
+          </li>
+          <li>
+            <a
+              href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8979930/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Feier, Gogoll &amp; Uhl (2022) — Hiding Behind Machines</a
+            >
+            <p>How delegation to artificial agents can affect blame.</p>
+          </li>
+          <li>
+            <a
+              href="https://doi.org/10.1016/j.actpsy.2026.107267"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Zhao et al. (2026) — Losing the hand on the wheel</a
+            >
+            <p>
+              Links between AI trust, decision delegation and perceived responsibility in financial
+              scenarios.
+            </p>
+          </li>
+        </ul>
+
+        <h3>Implementation</h3>
+        <p>
+          p5.js drawing and animation, object-oriented boat and person classes, a finite state
+          machine, vanilla JavaScript, local audio, OpenRouter, Vercel functions and Supabase
+          aggregate counters. AI assistance was used in developing the implementation.
+        </p>
+        <button class="primary">Return to experience</button>
+      </form>
+    </dialog>
+
+    <!-- Shared data, objects, drawing functions, then the main sketch. -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/p5@1.11.3/lib/p5.min.js"
+      onerror="
+        document.querySelector('#loading').textContent =
+          'Could not load p5.js. Check your connection and reload.'
+      "
+    ></script>
+    <script src="scenario.js"></script>
+    <script src="preview.js"></script>
+    <script src="api.js"></script>
+    <script src="classes/Person.js"></script>
+    <script src="classes/Boat.js"></script>
+    <script src="classes/Agent.js"></script>
+    <script src="scenes.js"></script>
+    <script src="ui.js"></script>
+    <script src="reflection.js"></script>
+    <script src="sound.js"></script>
+    <script src="sketch.js"></script>
+    <script src="about.js"></script>
+  </body>
+</html>
